@@ -34,7 +34,7 @@ for i in "abcdefgh":
         board[(i, 8)] = "queen2"
     if i =="e":
         board[(i, 8)] = "king2"
-board[("b", 3)] = "rook2"
+board[("b", 3)] = "rook1"
 for square, piece in board.items():
     print(str(square)+str(piece))
 print(board)
@@ -153,16 +153,17 @@ while True:
                                         columbnegetive = False
                                 else:
                                     columbnegetive = False
-                        seen = []
-                        for i in rookmoves:
-                            if i in seen:
-                                dupes = []
-                                for a in rookmoves:
-                                    if a == i:
-                                        dupes.append((a, rookmoves[a]))
-
-                            else:
-                                seen.append(i)
-    elif turn == "black":
-        turn = "white"
-        break
+                    elif piece == "knight":
+                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
