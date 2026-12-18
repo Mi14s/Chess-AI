@@ -44,6 +44,7 @@ numsletter = {1:"a", 2:"b", 3:"c", 4:"d", 5:"e", 6:"f", 7:"g", 8:"h"}
 while True:
     if turn == "white":
         possible_moves = []
+        rookmoves = []
         turn = "black"
         for square, piece in board.items():
             if piece != "None":
@@ -80,8 +81,88 @@ while True:
                                 print(square[0]+"x"+numsletter[(letternums[square[0]])-1]+str(square[1]+1))          
                                 possible_moves.append(square[0]+"x"+numsletter[(letternums[square[0]])-1]+str(square[1]+1))     
                     elif piece == "rook1":
-                        pass
+                        rowpossitive = True
+                        count = square[1]
+                        if count != 8:
+                            while rowpossitive:
+                                count += 1
+                                if count <= 8:
+                                    if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
+                                        if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
+                                            rookmoves.append(("R"+square[0]+ str(count), [square[0], square[1]]))
+                                            print("R"+square[0]+ str(count))
+                                        else:
+                                            rookmoves.append(("R"+"x"+square[0]+ str(count), [square[0], square[1]]))
+                                            print("R"+"x"+square[0]+ str(count))
+                                            rowpossitive = False
+                                    else:
+                                        rowpossitive = False
+                                else:
+                                    rowpossitive = False
+                        rownegetive = True
+                        count = square[1]
+                        if count != 1:
+                            while rownegetive:
+                                count -= 1
+                                if count >= 1:
+                                    if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
+                                        if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
+                                            rookmoves.append(("R"+square[0]+ str(count), [square[0], square[1]]))
+                                            print("R"+square[0]+ str(count))
+                                        else:
+                                            rookmoves.append(("R"+"x"+square[0]+ str(count), [square[0], square[1]]))
+                                            print("R"+"x"+square[0]+ str(count))
+                                            rownegetive = False
+                                    else:
+                                        rownegetive = False
+                                else:
+                                    rownegetive = False
+                        columbpositive = True
+                        count = letternums[square[0]]
+                        if count != 8:
+                            while columbpositive:
+                                count += 1
+                                if count <= 8:
+                                    if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
+                                        if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
+                                            rookmoves.append(("R"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            print("R"+str(numsletter[count]) + str(square[1]))
+                                        else:
+                                            rookmoves.append(("R"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            print("R"+"x"+str(numsletter[count]) + str(square[1]))
+                                            columbpositive = False
+                                    else:
+                                        columbpositive = False
+                                else:
+                                    columbpositive = False
+                        columbnegetive = True
+                        count = letternums[square[0]]
+                        if count != 1:
+                            while columbnegetive:
+                                count -= 1
+                                if count >= 1:
+                                    if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
+                                        if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
+                                            rookmoves.append(("R"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            print("R"+str(numsletter[count]) + str(square[1]))
+                                        else:
+                                            rookmoves.append(("R"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            print("R"+"x"+str(numsletter[count]) + str(square[1]))
+                                            columbnegetive = False
+                                    else:
+                                        columbnegetive = False
+                                else:
+                                    columbnegetive = False
+                        seen = []
+                        for i in rookmoves:
+                            if i in seen:
+                                dupes = []
+                                for a in rookmoves:
+                                    if a == i:
+                                        dupes.append((a, rookmoves[a]))
 
+                            else:
+                                seen.append(i)
     elif turn == "black":
         turn = "white"
         break
