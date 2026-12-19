@@ -1,5 +1,6 @@
 #chess ai!
 
+
 import random
 board = {}
 for i in "abcdefgh":
