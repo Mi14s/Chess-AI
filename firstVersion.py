@@ -1,4 +1,6 @@
 #chess ai!
+
+import random
 board = {}
 for i in "abcdefgh":
     board[(i, 2)] = "pawn1"
@@ -38,34 +40,38 @@ turn = "white"
 letternums = {"a":1, "b":2, "c":3, "d":4, "e":5, "f":6, "g":7, "h":8}
 numsletter = {1:"a", 2:"b", 3:"c", 4:"d", 5:"e", 6:"f", 7:"g", 8:"h"}
 pieces = {"queen1":"♕", "king1":"♔", "rook1":"♖", "bishop1":"♗", "knight1":"♘", "pawn1":"♙","queen2":"♛", "king2":"♚", "rook2":"♜", "bishop2":"♝", "knight2":"♞", "pawn2":"♟︎", "None":" "}
+first = False
 while True:
-    border = "  +---+---+---+---+---+---+---+---+"
-    string8 = "8 | "+pieces[board["a",8]]+" | "+pieces[board["b",8]]+" | "+pieces[board["c",8]]+" | "+pieces[board["d",8]]+" | "+pieces[board["e",8]]+" | "+pieces[board["f",8]]+" | "+pieces[board["g",8]]+" | "+pieces[board["h",8]]+" |"
-    string7 = "7 | "+pieces[board["a",7]]+" | "+pieces[board["b",7]]+" | "+pieces[board["c",7]]+" | "+pieces[board["d",7]]+" | "+pieces[board["e",7]]+" | "+pieces[board["f",7]]+" | "+pieces[board["g",7]]+" | "+pieces[board["h",7]]+" |"
-    string6 = "6 | "+pieces[board["a",6]]+" | "+pieces[board["b",6]]+" | "+pieces[board["c",6]]+" | "+pieces[board["d",6]]+" | "+pieces[board["e",6]]+" | "+pieces[board["f",6]]+" | "+pieces[board["g",6]]+" | "+pieces[board["h",6]]+" |"
-    string5 = "5 | "+pieces[board["a",5]]+" | "+pieces[board["b",5]]+" | "+pieces[board["c",5]]+" | "+pieces[board["d",5]]+" | "+pieces[board["e",5]]+" | "+pieces[board["f",5]]+" | "+pieces[board["g",5]]+" | "+pieces[board["h",5]]+" |"
-    string4 = "4 | "+pieces[board["a",4]]+" | "+pieces[board["b",4]]+" | "+pieces[board["c",4]]+" | "+pieces[board["d",4]]+" | "+pieces[board["e",4]]+" | "+pieces[board["f",4]]+" | "+pieces[board["g",4]]+" | "+pieces[board["h",4]]+" |"
-    string3 = "3 | "+pieces[board["a",3]]+" | "+pieces[board["b",3]]+" | "+pieces[board["c",3]]+" | "+pieces[board["d",3]]+" | "+pieces[board["e",3]]+" | "+pieces[board["f",3]]+" | "+pieces[board["g",3]]+" | "+pieces[board["h",3]]+" |"
-    string2 = "2 | "+pieces[board["a",2]]+" | "+pieces[board["b",2]]+" | "+pieces[board["c",2]]+" | "+pieces[board["d",2]]+" | "+pieces[board["e",2]]+" | "+pieces[board["f",2]]+" | "+pieces[board["g",2]]+" | "+pieces[board["h",2]]+" |"
-    string1 = "1 | "+pieces[board["a",1]]+" | "+pieces[board["b",1]]+" | "+pieces[board["c",1]]+" | "+pieces[board["d",1]]+" | "+pieces[board["e",1]]+" | "+pieces[board["f",1]]+" | "+pieces[board["g",1]]+" | "+pieces[board["h",1]]+" |"
-    print(border)
-    print(string8)
-    print(border)
-    print(string7)
-    print(border)
-    print(string6)
-    print(border)
-    print(string5)
-    print(border)
-    print(string4)
-    print(border)
-    print(string3)
-    print(border)
-    print(string2)
-    print(border)
-    print(string1)
-    print(border)
-    print("    a   b   c   d   e   f   g   h")
+    if first:
+        border = "  +---+---+---+---+---+---+---+---+"
+        string8 = "8 | "+pieces[board["h",8]]+" | "+pieces[board["g",8]]+" | "+pieces[board["f",8]]+" | "+pieces[board["e",8]]+" | "+pieces[board["d",8]]+" | "+pieces[board["c",8]]+" | "+pieces[board["b",8]]+" | "+pieces[board["a",8]]+" |"
+        string7 = "7 | "+pieces[board["h",7]]+" | "+pieces[board["g",7]]+" | "+pieces[board["f",7]]+" | "+pieces[board["e",7]]+" | "+pieces[board["d",7]]+" | "+pieces[board["c",7]]+" | "+pieces[board["b",7]]+" | "+pieces[board["a",7]]+" |"
+        string6 = "6 | "+pieces[board["h",6]]+" | "+pieces[board["g",6]]+" | "+pieces[board["f",6]]+" | "+pieces[board["e",6]]+" | "+pieces[board["d",6]]+" | "+pieces[board["c",6]]+" | "+pieces[board["b",6]]+" | "+pieces[board["a",6]]+" |"
+        string5 = "5 | "+pieces[board["h",5]]+" | "+pieces[board["g",5]]+" | "+pieces[board["f",5]]+" | "+pieces[board["e",5]]+" | "+pieces[board["d",5]]+" | "+pieces[board["c",5]]+" | "+pieces[board["b",5]]+" | "+pieces[board["a",5]]+" |"
+        string4 = "4 | "+pieces[board["h",4]]+" | "+pieces[board["g",4]]+" | "+pieces[board["f",4]]+" | "+pieces[board["e",4]]+" | "+pieces[board["d",4]]+" | "+pieces[board["c",4]]+" | "+pieces[board["b",4]]+" | "+pieces[board["a",4]]+" |"
+        string3 = "3 | "+pieces[board["h",3]]+" | "+pieces[board["g",3]]+" | "+pieces[board["f",3]]+" | "+pieces[board["e",3]]+" | "+pieces[board["d",3]]+" | "+pieces[board["c",3]]+" | "+pieces[board["b",3]]+" | "+pieces[board["a",3]]+" |"
+        string2 = "2 | "+pieces[board["h",2]]+" | "+pieces[board["g",2]]+" | "+pieces[board["f",2]]+" | "+pieces[board["e",2]]+" | "+pieces[board["d",2]]+" | "+pieces[board["c",2]]+" | "+pieces[board["b",2]]+" | "+pieces[board["a",2]]+" |"
+        string1 = "1 | "+pieces[board["h",1]]+" | "+pieces[board["g",1]]+" | "+pieces[board["f",1]]+" | "+pieces[board["e",1]]+" | "+pieces[board["d",1]]+" | "+pieces[board["c",1]]+" | "+pieces[board["b",1]]+" | "+pieces[board["a",1]]+" |"
+        print(border)
+        print(string1)
+        print(border)
+        print(string2)
+        print(border)
+        print(string3)
+        print(border)
+        print(string4)
+        print(border)
+        print(string5)
+        print(border)
+        print(string6)
+        print(border)
+        print(string7)
+        print(border)
+        print(string8)
+        print(border)
+        print("    h   g   f   e   d   c   b   a")
+
+    first = True
     if turn == "white":
         possible_moves = []
         rookmoves = []
@@ -587,7 +593,11 @@ while True:
                 else:
                     newmove = "Q" + str(start_pos[1])+move_str[1:]
                     possible_moves.append(newmove)     
-        break
+        
+        computermove = possible_moves[random.randint(0,len(possible_moves)-1)]
+        print(computermove)
     elif turn == "black":
         turn = "white"
-        break
+        legalmove = True
+
+    
