@@ -1,6 +1,5 @@
 #chess ai!
 
-
 import random
 board = {}
 for i in "abcdefgh":
@@ -600,5 +599,32 @@ while True:
     elif turn == "black":
         turn = "white"
         legalmove = True
+        while legalmove:
+            playermove = input("Enter your move: ")
+            playermove = playermove.replace("x", "")
+            playermove = playermove.replace("#", "")
+            playermove = playermove.replace("+", "")
+            if len(playermove) <= 5 and len(playermove) >= 2:
+                hasright =True
+                for i in playermove:
+                    if i not in "KQRBNOabcdefghx12345678=+#-":
+                        hasright = False
+                if hasright:
+                    legalmove = False
+                else:
+                    print("invalid move")
+            else:
+                print("invalid move")
+        #here we go
+        if len(playermove) == 2:
+            if board[playermove[0],int(playermove[1])+1] == "pawn2":
+                board[playermove[0],int(playermove[1])] = board[playermove[0],int(playermove[1])+1]
+                board[playermove[0],int(playermove[1])+1] = "None"
+            elif board[playermove[0],int(playermove[1])+2] == "pawn2":
+                board[playermove[0],int(playermove[1])] = board[playermove[0],int(playermove[1])+2]
+                board[playermove[0],int(playermove[1])+2] = "None"
+        elif len(playermove) == 5:
+            board[playermove[3],int(playermove[4])] = board[playermove[1],int(playermove[2])]
+            board[playermove[1],int(playermove[2])] = "None"
 
     
