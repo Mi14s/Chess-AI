@@ -34,18 +34,44 @@ for i in "abcdefgh":
         board[(i, 8)] = "queen2"
     if i =="e":
         board[(i, 8)] = "king2"
-for square, piece in board.items():
-    print(str(square)+str(piece))
-print(board)
 turn = "white"
 letternums = {"a":1, "b":2, "c":3, "d":4, "e":5, "f":6, "g":7, "h":8}
 numsletter = {1:"a", 2:"b", 3:"c", 4:"d", 5:"e", 6:"f", 7:"g", 8:"h"}
+pieces = {"queen1":"♕", "king1":"♔", "rook1":"♖", "bishop1":"♗", "knight1":"♘", "pawn1":"♙","queen2":"♛", "king2":"♚", "rook2":"♜", "bishop2":"♝", "knight2":"♞", "pawn2":"♟︎", "None":" "}
 while True:
+    border = "  +---+---+---+---+---+---+---+---+"
+    string8 = "8 | "+pieces[board["a",8]]+" | "+pieces[board["b",8]]+" | "+pieces[board["c",8]]+" | "+pieces[board["d",8]]+" | "+pieces[board["e",8]]+" | "+pieces[board["f",8]]+" | "+pieces[board["g",8]]+" | "+pieces[board["h",8]]+" |"
+    string7 = "7 | "+pieces[board["a",7]]+" | "+pieces[board["b",7]]+" | "+pieces[board["c",7]]+" | "+pieces[board["d",7]]+" | "+pieces[board["e",7]]+" | "+pieces[board["f",7]]+" | "+pieces[board["g",7]]+" | "+pieces[board["h",7]]+" |"
+    string6 = "6 | "+pieces[board["a",6]]+" | "+pieces[board["b",6]]+" | "+pieces[board["c",6]]+" | "+pieces[board["d",6]]+" | "+pieces[board["e",6]]+" | "+pieces[board["f",6]]+" | "+pieces[board["g",6]]+" | "+pieces[board["h",6]]+" |"
+    string5 = "5 | "+pieces[board["a",5]]+" | "+pieces[board["b",5]]+" | "+pieces[board["c",5]]+" | "+pieces[board["d",5]]+" | "+pieces[board["e",5]]+" | "+pieces[board["f",5]]+" | "+pieces[board["g",5]]+" | "+pieces[board["h",5]]+" |"
+    string4 = "4 | "+pieces[board["a",4]]+" | "+pieces[board["b",4]]+" | "+pieces[board["c",4]]+" | "+pieces[board["d",4]]+" | "+pieces[board["e",4]]+" | "+pieces[board["f",4]]+" | "+pieces[board["g",4]]+" | "+pieces[board["h",4]]+" |"
+    string3 = "3 | "+pieces[board["a",3]]+" | "+pieces[board["b",3]]+" | "+pieces[board["c",3]]+" | "+pieces[board["d",3]]+" | "+pieces[board["e",3]]+" | "+pieces[board["f",3]]+" | "+pieces[board["g",3]]+" | "+pieces[board["h",3]]+" |"
+    string2 = "2 | "+pieces[board["a",2]]+" | "+pieces[board["b",2]]+" | "+pieces[board["c",2]]+" | "+pieces[board["d",2]]+" | "+pieces[board["e",2]]+" | "+pieces[board["f",2]]+" | "+pieces[board["g",2]]+" | "+pieces[board["h",2]]+" |"
+    string1 = "1 | "+pieces[board["a",1]]+" | "+pieces[board["b",1]]+" | "+pieces[board["c",1]]+" | "+pieces[board["d",1]]+" | "+pieces[board["e",1]]+" | "+pieces[board["f",1]]+" | "+pieces[board["g",1]]+" | "+pieces[board["h",1]]+" |"
+    print(border)
+    print(string8)
+    print(border)
+    print(string7)
+    print(border)
+    print(string6)
+    print(border)
+    print(string5)
+    print(border)
+    print(string4)
+    print(border)
+    print(string3)
+    print(border)
+    print(string2)
+    print(border)
+    print(string1)
+    print(border)
+    print("    a   b   c   d   e   f   g   h")
     if turn == "white":
         possible_moves = []
         rookmoves = []
         knightmoves = []
         bishopmoves = []
+        queenmoves = []
         turn = "black"
         for square, piece in board.items():
             if piece != "None":
@@ -59,7 +85,6 @@ while True:
                             for i in move:
                                 if i in "abcdefgh12345678":
                                     annotation += i
-                            print(annotation)
                             possible_moves.append(annotation)
                         # pawn forward 2 at start
                         if square[1] == 2:    
@@ -70,16 +95,13 @@ while True:
                                 for i in move:
                                     if i in "abcdefgh12345678":
                                         annotation += i
-                                print(annotation)
                                 possible_moves.append(annotation)
                         # pawn taking :(
                         if square[0] != "h":
                             if len(board[(numsletter[letternums[square[0]] + 1], square[1] + 1)]) != len(board[(numsletter[letternums[square[0]] + 1], square[1] + 1)].replace("2", "")):
-                                print(square[0]+"x"+numsletter[(letternums[square[0]])+1]+str(square[1]+1))       
                                 possible_moves.append(square[0]+"x"+numsletter[(letternums[square[0]])+1]+str(square[1]+1))
                         if square[0] != "a":
                             if len(board[(numsletter[letternums[square[0]] - 1], square[1] + 1)]) != len(board[(numsletter[letternums[square[0]] - 1], square[1] + 1)].replace("2", "")):
-                                print(square[0]+"x"+numsletter[(letternums[square[0]])-1]+str(square[1]+1))          
                                 possible_moves.append(square[0]+"x"+numsletter[(letternums[square[0]])-1]+str(square[1]+1))     
                     elif piece == "rook1":
                         rowpossitive = True
@@ -91,10 +113,8 @@ while True:
                                     if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
                                         if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
                                             rookmoves.append(("R"+square[0]+ str(count), [square[0], square[1]]))
-                                            print("R"+square[0]+ str(count))
                                         else:
                                             rookmoves.append(("R"+"x"+square[0]+ str(count), [square[0], square[1]]))
-                                            print("R"+"x"+square[0]+ str(count))
                                             rowpossitive = False
                                     else:
                                         rowpossitive = False
@@ -109,10 +129,8 @@ while True:
                                     if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
                                         if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
                                             rookmoves.append(("R"+square[0]+ str(count), [square[0], square[1]]))
-                                            print("R"+square[0]+ str(count))
                                         else:
                                             rookmoves.append(("R"+"x"+square[0]+ str(count), [square[0], square[1]]))
-                                            print("R"+"x"+square[0]+ str(count))
                                             rownegetive = False
                                     else:
                                         rownegetive = False
@@ -127,10 +145,8 @@ while True:
                                     if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
                                         if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
                                             rookmoves.append(("R"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
-                                            print("R"+str(numsletter[count]) + str(square[1]))
                                         else:
                                             rookmoves.append(("R"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
-                                            print("R"+"x"+str(numsletter[count]) + str(square[1]))
                                             columbpositive = False
                                     else:
                                         columbpositive = False
@@ -145,10 +161,8 @@ while True:
                                     if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
                                         if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
                                             rookmoves.append(("R"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
-                                            print("R"+str(numsletter[count]) + str(square[1]))
                                         else:
                                             rookmoves.append(("R"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
-                                            print("R"+"x"+str(numsletter[count]) + str(square[1]))
                                             columbnegetive = False
                                     else:
                                         columbnegetive = False
@@ -216,9 +230,9 @@ while True:
                                 if row <= 8 and col <= 8:
                                     if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
                                         if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
-                                            bishopmoves.append(("B"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("B"+numsletter[row]+ str(col), [square[0], square[1]]))
                                         else:
-                                            bishopmoves.append(("Bx"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("Bx"+numsletter[row]+ str(col), [square[0], square[1]]))
                                             upright = False
                                     else:
                                         upright = False
@@ -232,12 +246,12 @@ while True:
                             while downleft:
                                 row -= 1
                                 col -= 1
-                                if row <= 1 and col <= 1:
+                                if row >= 1 and col >= 1:
                                     if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
                                         if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
-                                            bishopmoves.append(("B"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("B"+numsletter[row]+ str(col), [square[0], square[1]]))
                                         else:
-                                            bishopmoves.append(("Bx"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("Bx"+numsletter[row]+ str(col), [square[0], square[1]]))
                                             downleft = False
                                     else:
                                         downleft = False
@@ -252,12 +266,12 @@ while True:
                             while upright:
                                 row += 1
                                 col -= 1
-                                if row <= 8 and col <= 1:
+                                if row <= 8 and col >= 1:
                                     if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
                                         if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
-                                            bishopmoves.append(("B"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("B"+numsletter[row]+ str(col), [square[0], square[1]]))
                                         else:
-                                            bishopmoves.append(("Bx"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("Bx"+numsletter[row]+ str(col), [square[0], square[1]]))
                                             upright = False
                                     else:
                                         upright = False
@@ -272,36 +286,209 @@ while True:
                             while upright:
                                 row -= 1
                                 col += 1
-                                if row <= 8 and col <= 1:
+                                if row >= 1 and col <= 8:
                                     if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
                                         if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
-                                            bishopmoves.append(("B"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("B"+numsletter[row]+ str(col), [square[0], square[1]]))
                                         else:
-                                            bishopmoves.append(("Bx"+numsletter[row], col+ [square[0], square[1]]))
+                                            bishopmoves.append(("Bx"+numsletter[row]+ str(col), [square[0], square[1]]))
                                             upright = False
                                     else:
                                         upright = False
                                 else:
                                     upright = False
                     
-                    elif piece = "king1":
+                    elif piece == "king1":
                         if square[0] not in "h" and square[1] != 8:
                             if len(board[numsletter[letternums[square[0]]+1],square[1]+1]) == len(board[numsletter[letternums[square[0]]+1],square[1]+1].replace("1","")):
                                 if len(board[numsletter[letternums[square[0]]+1],square[1]+1]) == len(board[numsletter[letternums[square[0]]+1],square[1]+1].replace("1","")):
                                     possible_moves.append["K"+numsletter[letternums[square[0]]+1]+str(square[1]+1)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]+1]+str(square[1]+1)]
                         if square[1] != 8:
                             if len(board[numsletter[letternums[square[0]]+0],square[1]+1]) == len(board[numsletter[letternums[square[0]]+0],square[1]+1].replace("1","")):
                                 if len(board[numsletter[letternums[square[0]]+0],square[1]+1]) == len(board[numsletter[letternums[square[0]]+0],square[1]+1].replace("1","")):
                                     possible_moves.append["K"+numsletter[letternums[square[0]]+0]+str(square[1]+1)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]+0]+str(square[1]+1)]
                         if square[0] not in "a" and square[1] != 8:
                             if len(board[numsletter[letternums[square[0]]-1],square[1]+1]) == len(board[numsletter[letternums[square[0]]-1],square[1]+1].replace("1","")):
                                 if len(board[numsletter[letternums[square[0]]-1],square[1]+1]) == len(board[numsletter[letternums[square[0]]-1],square[1]+1].replace("1","")):
                                     possible_moves.append["K"+numsletter[letternums[square[0]]-1]+str(square[1]+1)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]-1]+str(square[1]+1)]
                         if square[0] not in "h" and square[1] != 1:
                             if len(board[numsletter[letternums[square[0]]+1],square[1]-1]) == len(board[numsletter[letternums[square[0]]+1],square[1]-1].replace("1","")):
                                 if len(board[numsletter[letternums[square[0]]+1],square[1]-1]) == len(board[numsletter[letternums[square[0]]+1],square[1]-1].replace("1","")):
                                     possible_moves.append["K"+numsletter[letternums[square[0]]+1]+str(square[1]-1)]
-                        
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]+1]+str(square[1]-1)]
+                        if square[1] != 1:
+                            if len(board[numsletter[letternums[square[0]]+0],square[1]-1]) == len(board[numsletter[letternums[square[0]]+0],square[1]-1].replace("1","")):
+                                if len(board[numsletter[letternums[square[0]]+0],square[1]-1]) == len(board[numsletter[letternums[square[0]]+0],square[1]-1].replace("1","")):
+                                    possible_moves.append["K"+numsletter[letternums[square[0]]+0]+str(square[1]-1)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]+0]+str(square[1]-1)]
+                        if square[0] not in "a" and square[1] != 1:
+                            if len(board[numsletter[letternums[square[0]]-1],square[1]-1]) == len(board[numsletter[letternums[square[0]]-1],square[1]-1].replace("1","")):
+                                if len(board[numsletter[letternums[square[0]]-1],square[1]-1]) == len(board[numsletter[letternums[square[0]]-1],square[1]-1].replace("1","")):
+                                    possible_moves.append["K"+numsletter[letternums[square[0]]-1]+str(square[1]-1)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]-1]+str(square[1]-1)]
+                        if square[0] not in "h":
+                            if len(board[numsletter[letternums[square[0]]+1],square[1]-0]) == len(board[numsletter[letternums[square[0]]+1],square[1]-0].replace("1","")):
+                                if len(board[numsletter[letternums[square[0]]+1],square[1]-0]) == len(board[numsletter[letternums[square[0]]+1],square[1]-0].replace("1","")):
+                                    possible_moves.append["K"+numsletter[letternums[square[0]]+1]+str(square[1]-0)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]+1]+str(square[1]-0)]
+                        if square[0] not in "a":
+                            if len(board[numsletter[letternums[square[0]]-1],square[1]-0]) == len(board[numsletter[letternums[square[0]]-1],square[1]-0].replace("1","")):
+                                if len(board[numsletter[letternums[square[0]]-1],square[1]-0]) == len(board[numsletter[letternums[square[0]]-1],square[1]-0].replace("1","")):
+                                    possible_moves.append["K"+numsletter[letternums[square[0]]-1]+str(square[1]-0)]
+                                else:
+                                    possible_moves.append["Kx"+numsletter[letternums[square[0]]-1]+str(square[1]-0)]
+                    elif piece == "queen1":  
+                        upright = True
+                        col = square[1]
+                        row = letternums[square[0]]
+                        if col != 8 and row != 8:
+                            while upright:
+                                row += 1
+                                col += 1
+                                if row <= 8 and col <= 8:
+                                    if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
+                                        if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
+                                            queenmoves.append(("Q"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Qx"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                            upright = False
+                                    else:
+                                        upright = False
+                                else:
+                                    upright = False
+                    
+                        downleft = True
+                        col = square[1]
+                        row = letternums[square[0]]
+                        if col != 1 and row != 1:
+                            while downleft:
+                                row -= 1
+                                col -= 1
+                                if row >= 1 and col >= 1:
+                                    if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
+                                        if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
+                                            queenmoves.append(("Q"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Qx"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                            downleft = False
+                                    else:
+                                        downleft = False
+                                else:
+                                    downleft = False
+                    
+
+                        upright = True
+                        col = square[1]
+                        row = letternums[square[0]]
+                        if col != 1 and row != 8:
+                            while upright:
+                                row += 1
+                                col -= 1
+                                if row <= 8 and col >= 1:
+                                    if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
+                                        if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
+                                            queenmoves.append(("Q"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Qx"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                            upright = False
+                                    else:
+                                        upright = False
+                                else:
+                                    upright = False
+                    
+
+                        upright = True
+                        col = square[1]
+                        row = letternums[square[0]]
+                        if col != 8 and row != 1:
+                            while upright:
+                                row -= 1
+                                col += 1
+                                if row >= 1 and col <= 8:
+                                    if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("1", "")):
+                                        if len(board[numsletter[row], col]) == len((board[numsletter[row], col]).replace("2", "")):
+                                            queenmoves.append(("Q"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Qx"+numsletter[row]+ str(col), [square[0], square[1]]))
+                                            upright = False
+                                    else:
+                                        upright = False
+                                else:
+                                    upright = False
+                        rowpossitive = True
+                        count = square[1]
+                        if count != 8:
+                            while rowpossitive:
+                                count += 1
+                                if count <= 8:
+                                    if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
+                                        if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
+                                            queenmoves.append(("Q"+square[0]+ str(count), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Q"+"x"+square[0]+ str(count), [square[0], square[1]]))
+                                            rowpossitive = False
+                                    else:
+                                        rowpossitive = False
+                                else:
+                                    rowpossitive = False
+                        rownegetive = True
+                        count = square[1]
+                        if count != 1:
+                            while rownegetive:
+                                count -= 1
+                                if count >= 1:
+                                    if len(board[square[0], count]) == len((board[square[0], count]).replace("1", "")):
+                                        if len(board[square[0], count]) == len((board[square[0], count]).replace("2", "")):
+                                            queenmoves.append(("Q"+square[0]+ str(count), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Q"+"x"+square[0]+ str(count), [square[0], square[1]]))
+                                            rownegetive = False
+                                    else:
+                                        rownegetive = False
+                                else:
+                                    rownegetive = False
+                        columbpositive = True
+                        count = letternums[square[0]]
+                        if count != 8:
+                            while columbpositive:
+                                count += 1
+                                if count <= 8:
+                                    if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
+                                        if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
+                                            queenmoves.append(("Q"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Q"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            columbpositive = False
+                                    else:
+                                        columbpositive = False
+                                else:
+                                    columbpositive = False
+                        columbnegetive = True
+                        count = letternums[square[0]]
+                        if count != 1:
+                            while columbnegetive:
+                                count -= 1
+                                if count >= 1:
+                                    if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("1", "")):  # check if 1
+                                        if len(board[numsletter[count], square[1]]) == len((board[numsletter[count], square[1]]).replace("2", "")):  # check if 2
+                                            queenmoves.append(("Q"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                        else:
+                                            queenmoves.append(("Q"+"x"+str(numsletter[count]) + str(square[1]), [square[0], square[1]]))
+                                            columbnegetive = False
+                                    else:
+                                        columbnegetive = False
+                                else:
+                                    columbnegetive = False
 
 
         
@@ -379,8 +566,28 @@ while True:
                 else:
                     newmove = "B" + str(start_pos[1])+move_str[1:]
                     possible_moves.append(newmove)
-                        
+        move_names = []
+        for item in queenmoves:
+            move_names.append(item[0])
+        for item in queenmoves:
+            move_str = item[0]
+            start_pos = item[1]
+            if move_names.count(move_str) == 1:
+                possible_moves.append(move_str)
+            else:
+                dupes = []
+                for o in queenmoves:
+                    if o[0] == move_str:
+                        dupes.append(o)
+                r1_start = dupes[0][1]
+                r2_start = dupes[1][1]
+                if r1_start[0] != r2_start[0]:
+                    newmove= "Q" +start_pos[0] + move_str[1:]
+                    possible_moves.append(newmove)
+                else:
+                    newmove = "Q" + str(start_pos[1])+move_str[1:]
+                    possible_moves.append(newmove)     
+        break
     elif turn == "black":
         turn = "white"
         break
-print(possible_moves)
