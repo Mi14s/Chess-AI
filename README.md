@@ -69,4 +69,33 @@ Moves use standard chess notation, the same as in chess books and on chess websi
 | Piece move | `Nf6` |
 | Piece capture | `Bxe5` |
 | Two of your pieces can reach the square | `Rad1` or `R1d1` (add the file or rank of the one you mean) |
-| Castling | `O-O` and
+| Castling | `O-O` and `O-O-O` |
+
+Piece letters: `K` king, `Q` queen, `R` rook, `B` bishop, `N` knight. A pawn has no letter. The `x`, `+` and `#` are optional, because the game ignores them.
+
+## How the bots think
+
+1. **Random** (v1): looks at every move it can make and picks one at random.
+2. **Greedy** (v2, planned): prefers captures, and takes the most valuable piece it can.
+3. **Minimax** (v3, planned): imagines its move, your reply, its next move and so on a few steps ahead, then picks the move that leads to the best result.
+4. **Later ideas:** alpha-beta pruning, which gives the same answers as minimax but faster, so the bot can look further ahead.
+
+## Status
+
+**Works so far (`v1_random_white.py`)**
+- Setting up and drawing the board
+- The bot finds its possible moves for pawns, knights, bishops, rooks and queens, and writes them in standard notation, including the "Rad1" style when two pieces can reach the same square
+
+**Still to do**
+- [ ] The bot's chosen move actually appears on the board
+- [ ] King moves for the bot
+- [ ] Your moves for every piece (pawns work so far, rooks only partly)
+- [ ] Rejecting illegal or mistyped moves
+- [ ] Castling, pawn promotion and en passant
+- [ ] Check and checkmate
+- [ ] `v1_random_black.py`
+- [ ] The v2 and v3 bots
+
+## Made by
+
+**Mi14s**
