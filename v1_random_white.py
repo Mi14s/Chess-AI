@@ -1,5 +1,5 @@
-#chess ai!
-
+# bot plays as white, makes completely random moves
+# NOT FINISHED
 import random
 board = {}
 for i in "abcdefgh":
@@ -634,20 +634,20 @@ while True:
                     if count != 8:
                         while rowpossitive:
                             count += 1
-                                if count <= 8:
-                                    if board[playermove[1], count] != "rook2":
-                                        if len(board[playermove[1], count]) == len((board[playermove[1], count]).replace("2", "")) and board[playermove[1], count] != "rook2":
-                                            if len(board[playermove[1], count]) == len((board[playermove[1], count]).replace("1", "")):
-                                                pass
-                                            else:
-                                                rowpossitive = False
+                            if count <= 8:
+                                if board[playermove[1], count] != "rook2":
+                                    if len(board[playermove[1], count]) == len((board[playermove[1], count]).replace("2", "")) and board[playermove[1], count] != "rook2":
+                                        if len(board[playermove[1], count]) == len((board[playermove[1], count]).replace("1", "")):
+                                            pass
                                         else:
                                             rowpossitive = False
                                     else:
-                                        board[playermove[1], playermove[2]] = board[playermove[1], count]
-                                        board[playermove[1], count] = "None"
+                                        rowpossitive = False
                                 else:
-                                    rowpossitive = False   
+                                    board[playermove[1], playermove[2]] = board[playermove[1], count]
+                                    board[playermove[1], count] = "None"
+                            else:
+                                rowpossitive = False   
             
             elif "O" in playermove:
                 pass
