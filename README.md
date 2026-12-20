@@ -43,22 +43,30 @@ The pieces are drawn with Unicode chess symbols. If they show up as boxes or que
 
 ## The board
 
-You always see the board from your own side. In the `_white` files the bot is White, so you're Black and the board looks like this:
+You always see the board from your own side. In the `_white` files the bot is White, so you're Black and the board is drawn like this, with rank 1 at the top and the files running from h to a. It's shown here as a table so it lines up on GitHub. In the game it's drawn with a `+---+` grid.
 
-```
-  +---+---+---+---+---+---+---+---+
-1 | ♖ | ♘ | ♗ | ♔ | ♕ | ♗ | ♘ | ♖ |
-  +---+---+---+---+---+---+---+---+
-2 | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ |
-  +---+---+---+---+---+---+---+---+
-3 |   |   |   |   |   |   |   |   |
-  +---+---+---+---+---+---+---+---+
-4 |   |   |   |   |   |   |   |   |
-  +---+---+---+---+---+---+---+---+
-5 |   |   |   |   |   |   |   |   |
-  +---+---+---+---+---+---+---+---+
-6 |   |   |   |   |   |   |   |   |
-  +---+---+---+---+---+---+---+---+
-7 | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ |
-  +---+---+---+---+---+---+---+---+
-8 | ♜ | ♞ | ♝ | ♚ | ♛ | ♝ |
+| | h | g | f | e | d | c | b | a |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **1** | ♖ | ♘ | ♗ | ♔ | ♕ | ♗ | ♘ | ♖ |
+| **2** | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ |
+| **3** | | | | | | | | |
+| **4** | | | | | | | | |
+| **5** | | | | | | | | |
+| **6** | | | | | | | | |
+| **7** | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ | ♟︎ |
+| **8** | ♜ | ♞ | ♝ | ♚ | ♛ | ♝ | ♞ | ♜ |
+
+Hollow symbols (♔ ♕ ♖ ♗ ♘ ♙) are White. Filled symbols (♚ ♛ ♜ ♝ ♞ ♟) are Black.
+
+## Entering moves
+
+Moves use standard chess notation, the same as in chess books and on chess websites.
+
+| Move | Example |
+|---|---|
+| Pawn move | `e5` |
+| Pawn capture | `exd5` |
+| Piece move | `Nf6` |
+| Piece capture | `Bxe5` |
+| Two of your pieces can reach the square | `Rad1` or `R1d1` (add the file or rank of the one you mean) |
+| Castling | `O-O` and
