@@ -615,7 +615,7 @@ while True:
                     print("invalid move")
             else:
                 print("invalid move")
-        #here we go
+        # The next section is the reading part of the bot where it should be able to read chess notations like Qe4 and O-O and Bfd5
         if len(playermove) == 2:
             if board[playermove[0],int(playermove[1])+1] == "pawn2":
                 board[playermove[0],int(playermove[1])] = board[playermove[0],int(playermove[1])+1]
