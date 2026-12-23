@@ -718,3 +718,17 @@ while True:
                         if board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2] == "knight2":
                             board[playermove[1], int(playermove[2])] = board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2]
                             board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2] = "None"
+                    elif int(playermove[2]) != 5 and playermove[1] not in "ab":# wrong # wrong # wrong # wrong # wrong # wrong # wrong # wrong # wrong
+                        if board[numsletter[letternums[playermove[1]]+2], int(playermove[2])+1] == "knight2":
+                            board[playermove[1], int(playermove[2])] = board[numsletter[letternums[playermove[1]]+2], int(playermove[2])+1]
+                            board[numsletter[letternums[playermove[1]]+2], int(playermove[2])+1] = "None"
+                    elif int(playermove[2]) != 5 and playermove[1] not in "ab": # wrong # wrong # wrong # wrong # wrong # wrong # wrong (i think these might be wrong)
+                        if board[numsletter[letternums[playermove[1]]+2], int(playermove[2])-1] == "knight2":
+                            board[playermove[1], int(playermove[2])] = board[numsletter[letternums[playermove[1]]+2], int(playermove[2])-1]
+                            board[numsletter[letternums[playermove[1]]+2], int(playermove[2])-1] = "None"
+            
+            elif "O" in playermove:
+                pass
+            else:
+                board[playermove[1],int(playermove[2])] = board[playermove[0], int(playermove[2])+1]
+                board[playermove[0], int(playermove[2])+1] = "None"
