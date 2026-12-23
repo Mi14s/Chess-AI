@@ -671,3 +671,41 @@ while True:
                                     board[playermove[1], count] = "None"
                             else:
                                 rownegetive = False  
+                    columbpositive = True
+                    count = letternums[playermove[1]]
+                    if count != 8:
+                        while columbpositive:
+                            count += 1
+                            if count <= 8:
+                                if board[numsletter[count], int(playermove[2])] != "rook2":
+                                    if len(board[numsletter[count], int(playermove[2])]) == len((board[numsletter[count], int(playermove[2])]).replace("2", "")) and board[numsletter[count], int(playermove[2])] != "rook2":
+                                        if len(board[numsletter[count], int(playermove[2])]) == len((board[numsletter[count], int(playermove[2])]).replace("1", "")):
+                                            pass
+                                        else:
+                                            columbpositive = False
+                                    else:
+                                        columbpositive = False
+                                else:
+                                    board[playermove[1], int(playermove[2])] = board[numsletter[count], int(playermove[2])]
+                                    board[numsletter[count], int(playermove[2])] = "None"
+                            else:
+                                columbpositive = False  
+                    columbnegetive = True
+                    count = letternums[playermove[1]]
+                    if count != 1:
+                        while columbnegetive:
+                            count -= 1
+                            if count >= 1:
+                                if board[numsletter[count], int(playermove[2])] != "rook2":
+                                    if len(board[numsletter[count], int(playermove[2])]) == len((board[numsletter[count], int(playermove[2])]).replace("2", "")) and board[numsletter[count], int(playermove[2])] != "rook2":
+                                        if len(board[numsletter[count], int(playermove[2])]) == len((board[numsletter[count], int(playermove[2])]).replace("1", "")):
+                                            pass
+                                        else:
+                                            columbnegetive = False
+                                    else:
+                                        columbnegetive = False
+                                else:
+                                    board[playermove[1], int(playermove[2])] = board[numsletter[count], int(playermove[2])]
+                                    board[numsletter[count], int(playermove[2])] = "None"
+                            else:
+                                columbnegetive = False  
