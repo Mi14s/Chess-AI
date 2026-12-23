@@ -709,3 +709,12 @@ while True:
                                     board[numsletter[count], int(playermove[2])] = "None"
                             else:
                                 columbnegetive = False  
+                elif playermove[0] == "N":
+                    if int(playermove[2]) < 7 and playermove[1] != "a": # wrong # wrong # wrong # wrong # wrong # wrong # wrong
+                        if board[numsletter[letternums[playermove[1]]-1], int(playermove[2])+2] == "knight2":
+                            board[playermove[1], int(playermove[2])] = board[numsletter[letternums[playermove[1]]-1], int(playermove[2])+2]
+                            board[numsletter[letternums[playermove[1]]-1], int(playermove[2])+2] = "None"
+                    elif int(playermove[2]) < 7 and playermove[1] != "h": # wrong # wrong # wrong # wrong # wrong # wrong # wrong # wrong
+                        if board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2] == "knight2":
+                            board[playermove[1], int(playermove[2])] = board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2]
+                            board[numsletter[letternums[playermove[1]]+1], int(playermove[2])+2] = "None"
